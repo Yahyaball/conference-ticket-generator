@@ -9,7 +9,18 @@ export default defineConfig({
     react(),
     tailwindcss(),
     svgr({
-      svgrOptions: { plugins: ["@svgr/plugin-svgo", "@svgr/plugin-jsx"] },
+      svgrOptions: {
+        plugins: ["@svgr/plugin-svgo", "@svgr/plugin-jsx"],
+        svgoConfig: {
+          plugins: [
+            {
+              name: "preset-default",
+              params: { overrides: { removeViewBox: false } },
+            },
+            "prefixIds",
+          ],
+        },
+      },
     }),
   ],
 });

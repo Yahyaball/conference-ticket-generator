@@ -39,7 +39,7 @@ const App = () => {
     <div className="relative flex flex-col items-center py-4 gap-5 px-2">
       <SquigglyLineTop
         aria-hidden="true"
-        className="absolute pointer-events-none -z-50 w-14 h-[52.23px] top-[23.86px] right-0"
+        className="absolute pointer-events-none -z-50 w-14 h-auto top-[23.86px] right-0"
       />
       <SquigglyLineBottomMobile
         aria-hidden="true"
