@@ -3,6 +3,7 @@ import "./App.css";
 import LogoFull from "./assets/images/logo-full.svg?react";
 import SquigglyLineTop from "./assets/images/pattern-squiggly-line-top.svg?react";
 import SquigglyLineBottomMobile from "./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg?react";
+import SquigglyLineBottomDesktop from "./assets/images/pattern-squiggly-line-bottom-desktop.svg?react";
 import { Upload } from "./components/Upload";
 import { formSchema, type FormValues, type FormInput } from "./lib/formSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,6 +11,7 @@ import { Input } from "./components/Input";
 import { Button } from "./components/Button";
 import { useEffect, useMemo, useState } from "react";
 import { Ticket } from "./components/Ticket";
+import { useMediaQuery } from "@uidotdev/usehooks";
 
 const App = () => {
   const [submittedData, setSubmittedData] = useState<FormValues | null>(null);
@@ -24,6 +26,8 @@ const App = () => {
     () => (submittedData ? URL.createObjectURL(submittedData.avatar) : null),
     [submittedData],
   );
+
+  const isLargeDevice = useMediaQuery("(min-width: 64rem)");
 
   const onSubmit: SubmitHandler<FormValues> = (data: FormValues) => {
     setSubmittedData(data);
@@ -41,10 +45,17 @@ const App = () => {
         aria-hidden="true"
         className="absolute pointer-events-none -z-50 w-[clamp(7rem,-0.156rem+30.534vw,14.5rem)] h-auto top-[clamp(1.491rem,-2.334rem+16.321vw,5.5rem)] lg:top-9.5 lg:w-55.75 right-0"
       />
-      <SquigglyLineBottomMobile
-        aria-hidden="true"
-        className="absolute pointer-events-none -z-50 bottom-0 left-0 w-[clamp(18.813rem,13.147rem+24.173vw,24.75rem)] h-auto"
-      />
+      {isLargeDevice ? (
+        <SquigglyLineBottomDesktop
+          aria-hidden="true"
+          className="absolute pointer-events-none -z-50 bottom-0 left-0"
+        />
+      ) : (
+        <SquigglyLineBottomMobile
+          aria-hidden="true"
+          className="absolute pointer-events-none -z-50 bottom-0 left-0 w-[clamp(18.813rem,13.147rem+24.173vw,24.75rem)] h-auto"
+        />
+      )}
       <header>
         <LogoFull
           className="w-[clamp(10.375rem,8.069rem+9.837vw,12.791rem)] h-auto"
