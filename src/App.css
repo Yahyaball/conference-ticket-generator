@@ -1,5 +1,5 @@
 @import "./index.css";
 
 body {
-  @apply min-h-dvh bg-mobile md:bg-tablet lg:bg-desktop bg-no-repeat bg-cover bg-bottom flex flex-col items-center gap-5;
+  @apply min-h-dvh bg-mobile md:bg-tablet lg:bg-desktop bg-no-repeat bg-cover bg-bottom text-neutral-0;
 }
