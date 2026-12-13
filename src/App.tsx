@@ -48,6 +48,8 @@ const App = () => {
             label="Your email"
             placeholder="example@mail.com"
             hint="This is a hint text to help user."
+            type="email"
+            // error="This is a hint text to help user!"
           />
         </form>
       </main>

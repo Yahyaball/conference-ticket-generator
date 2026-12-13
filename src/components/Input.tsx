@@ -28,9 +28,11 @@ export const Input = ({
         type={type}
         id={id}
         placeholder={placeholder}
-        className="h-6.75 px-2 bg-white/8 rounded-xl ring-1 ring-inset ring-neutral-500 backdrop-blur-[0.3125rem] preset-6 text-neutral-0 placeholder-neutral-300"
+        className="h-6.75 px-2 bg-white/8 rounded-xl ring-1 ring-inset ring-neutral-500 backdrop-blur-[0.3125rem] preset-6 text-neutral-0 placeholder-neutral-300 outline-0 hover:bg-white/20 focus-visible:shadow-[0_0_0_3px_#000000,0_0_0_5px_var(--color-neutral-500)] transition-colors aria-invalid:ring-orange-500"
       />
-      <div>
+      <div
+        className={`flex gap-1 preset-7 items-center ${error ? "text-orange-500" : "text-neutral-300"}`}
+      >
         <Info aria-hidden="true" />
         <p id={`${id}-hint`} className={error ? "sr-only" : ""}>
           {hint}
