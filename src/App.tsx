@@ -27,6 +27,18 @@ const App = () => {
     [submittedData],
   );
 
+  const scheduledDate = useMemo(() => {
+    const date = new Date();
+    date.setDate(date.getDate() + 14);
+    return date;
+  }, []);
+
+  const formattedDate = scheduledDate.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
   const isLargeDevice = useMediaQuery("(min-width: 64rem)");
 
   const onSubmit: SubmitHandler<FormValues> = (data: FormValues) => {
@@ -85,6 +97,7 @@ const App = () => {
               avatar={avatarUrl}
               fullName={submittedData.fullName}
               username={submittedData.username}
+              date={formattedDate}
             />
           )}
         </main>
@@ -92,7 +105,8 @@ const App = () => {
         <main className="flex flex-col gap-5 items-center">
           <div className="text-center flex flex-col gap-2.5 w-[clamp(21.438rem,-0.151rem+92.112vw,44.063rem)] lg:w-[55.6875rem]">
             <h1 className="preset-1">
-              Your Journey to Coding Conf 2027 Starts Here!
+              Your Journey to Coding Conf {scheduledDate.getFullYear()} Starts
+              Here!
             </h1>
             <p className="preset-4 text-neutral-300">
               Secure your spot at next year&rsquo;s biggest coding conference.

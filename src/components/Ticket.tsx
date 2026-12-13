@@ -6,6 +6,7 @@ import gsap from "gsap";
 
 interface Props {
   avatar: string | null;
+  date: string;
   fullName: string;
   username: string;
 }
@@ -15,7 +16,7 @@ const fiveDigits = String(randomNum).padStart(5, "0");
 
 gsap.registerPlugin(useGSAP);
 
-export const Ticket = ({ avatar, fullName, username }: Props) => {
+export const Ticket = ({ avatar, fullName, username, date }: Props) => {
   const ticketRef = useRef<HTMLDivElement>(null);
 
   const rotateXTo = useRef<gsap.QuickToFunc | null>(null);
@@ -89,7 +90,7 @@ export const Ticket = ({ avatar, fullName, username }: Props) => {
             <div className="flex flex-col gap-[clamp(0.5rem,0.261rem+1.018vw,0.75rem)]">
               <span className="preset-2">Coding Conf</span>
               <span className="preset-6-clamp text-neutral-300">
-                Jan 31, 2025 / Austin, TX
+                {date} / Austin, TX
               </span>
             </div>
           </div>
