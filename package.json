@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.15",
     "@tailwindcss/vite": "^4.3.5",
+    "@uidotdev/usehooks": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.93.0",

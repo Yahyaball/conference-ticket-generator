@@ -36,21 +36,24 @@ const App = () => {
   }, [avatarUrl]);
 
   return (
-    <div className="relative flex flex-col items-center py-4 gap-5 px-2">
+    <div className="relative flex flex-col items-center min-h-dvh py-[clamp(2.063rem,1.645rem+1.781vw,2.5rem)] gap-[clamp(2.5rem,2.202rem+1.272vw,2.813rem)]">
       <SquigglyLineTop
         aria-hidden="true"
-        className="absolute pointer-events-none -z-50 w-14 h-auto top-[23.86px] right-0"
+        className="absolute pointer-events-none -z-50 w-[clamp(7rem,-0.156rem+30.534vw,14.5rem)] h-auto top-[clamp(1.491rem,-2.334rem+16.321vw,5.5rem)] lg:top-9.5 lg:w-55.75 right-0"
       />
       <SquigglyLineBottomMobile
         aria-hidden="true"
-        className="absolute top-0 w-[301px] h[209.91px]"
+        className="absolute pointer-events-none -z-50 bottom-0 left-0 w-[clamp(18.813rem,13.147rem+24.173vw,24.75rem)] h-auto"
       />
       <header>
-        <LogoFull className="w-20.75" aria-label="Coding Conf" />
+        <LogoFull
+          className="w-[clamp(10.375rem,8.069rem+9.837vw,12.791rem)] h-auto"
+          aria-label="Coding Conf"
+        />
       </header>
       {submittedData ? (
-        <main className="flex flex-col gap-9">
-          <div className="flex flex-col text-center gap-2.5">
+        <main className="flex flex-col gap-[clamp(4.5rem,4.023rem+2.036vw,5rem)] lg:gap-[6.9375rem] items-center md:-m-px lg:m-[0.5625rem]">
+          <div className="flex flex-col text-center gap-[clamp(1.25rem,0.534rem+3.053vw,2rem)] w-[clamp(21.438rem,-0.151rem+92.112vw,44.063rem)] items-center">
             <h1 className="preset-1">
               Congrats,{" "}
               <strong className="bg-gradient-1 bg-clip-text text-transparent">
@@ -58,7 +61,7 @@ const App = () => {
               </strong>{" "}
               Your ticket is ready.
             </h1>
-            <p className="preset-4 text-neutral-300">
+            <p className="preset-4 text-neutral-300 w-[clamp(21.438rem,11.24rem+43.511vw,32.125rem)]">
               We've emailed your ticket to{" "}
               <em className="not-italic text-orange-500">
                 {submittedData.email}
@@ -75,8 +78,8 @@ const App = () => {
           )}
         </main>
       ) : (
-        <main className="flex flex-col gap-5">
-          <div className="text-center flex flex-col gap-2.5">
+        <main className="flex flex-col gap-5 items-center">
+          <div className="text-center flex flex-col gap-2.5 w-[clamp(21.438rem,-0.151rem+92.112vw,44.063rem)] lg:w-[55.6875rem]">
             <h1 className="preset-1">
               Your Journey to Coding Conf 2027 Starts Here!
             </h1>
@@ -87,7 +90,7 @@ const App = () => {
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
-            className="flex flex-col gap-3"
+            className="flex flex-col gap-3 w-[clamp(21.438rem,10.762rem+45.547vw,32.625rem)] lg:w-57.5"
           >
             <Controller
               name="avatar"
