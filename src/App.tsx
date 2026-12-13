@@ -39,7 +39,23 @@ const App = () => {
         <LogoFull className="w-20.75" aria-label="Coding Conf" />
       </header>
       {submittedData ? (
-        <main>
+        <main className="flex flex-col gap-9">
+          <div className="flex flex-col text-center gap-2.5">
+            <h1 className="preset-1">
+              Congrats,{" "}
+              <strong className="bg-gradient-1 bg-clip-text text-transparent">
+                {submittedData.fullName}!
+              </strong>{" "}
+              Your ticket is ready.
+            </h1>
+            <p className="preset-4 text-neutral-300">
+              We've emailed your ticket to{" "}
+              <em className="not-italic text-orange-500">
+                {submittedData.email}
+              </em>{" "}
+              and will send updates in the run up to the event.
+            </p>
+          </div>
           {submittedData && avatarUrl && (
             <Ticket
               avatar={avatarUrl}

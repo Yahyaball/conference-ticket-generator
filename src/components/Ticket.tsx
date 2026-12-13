@@ -7,6 +7,9 @@ interface Props {
   username: string;
 }
 
+const randomNum = Math.floor(Math.random() * 10000) + 1;
+const fiveDigits = String(randomNum).padStart(5, "0");
+
 export const Ticket = ({ avatar, fullName, username }: Props) => {
   return (
     <div className="bg-ticket w-[21.4375rem] h-20 bg-cover bg-no-repeat p-2 flex items-center">
@@ -40,7 +43,7 @@ export const Ticket = ({ avatar, fullName, username }: Props) => {
         </div>
       </div>
       <span className="rotate-90 inline-block translate-x-2 preset-3 text-neutral-500">
-        #01609
+        #{fiveDigits}
       </span>
     </div>
   );
