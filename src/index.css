@@ -18,7 +18,7 @@
   --color-orange-700: #e1604f;
   --color-orange-500: #f57463;
   --background-image-gradient-1: linear-gradient(90deg, #f37362 0%, #fff 100%);
-  --font-inconsolata: "Inconsolata", sans-serif;
+  --font-inconsolata: "Inconsolata", monospace;
   --spacing: 0.5rem;
   --background-image-mobile: url("assets/images/background-mobile.png");
   --background-image-tablet: url("assets/images/background-tablet.png");
@@ -50,6 +50,10 @@
 }
 
 @utility preset-6 {
+  @apply font-inconsolata font-medium text-lg/[120%];
+}
+
+@utility preset-6-clamp {
   @apply font-inconsolata font-medium text-[clamp(0.875rem,0.636rem+1.018vw,1.125rem)]/[120%];
 }
 

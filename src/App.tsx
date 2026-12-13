@@ -4,6 +4,7 @@ import LogoFull from "./assets/images/logo-full.svg?react";
 import { Upload } from "./components/Upload";
 import { formSchema, type FormValues, type FormInput } from "./lib/formSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Input } from "./components/Input";
 
 const onSubmit = (data: FormValues) => {
   console.log(data);
@@ -42,6 +43,11 @@ const App = () => {
                 error={fieldState.error?.message}
               />
             )}
+          />
+          <Input
+            label="Your email"
+            placeholder="example@mail.com"
+            hint="This is a hint text to help user."
           />
         </form>
       </main>
