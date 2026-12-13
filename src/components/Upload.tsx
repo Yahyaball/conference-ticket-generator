@@ -1,9 +1,7 @@
 import UploadIcon from "../assets/images/icon-upload.svg?react";
 import Info from "../assets/images/icon-info.svg?react";
 import {
-  useEffect,
   useId,
-  useMemo,
   useRef,
   useState,
   type ChangeEvent,
@@ -19,25 +17,20 @@ interface Props {
 
 export const Upload = ({ value, onChange, onBlur, error }: Props) => {
   const [dragging, setDragging] = useState(false);
+  const [preview, setPreview] = useState<string | null>(null);
   const dragDepth = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const preview = useMemo(
-    () => (value && !error ? URL.createObjectURL(value) : null),
-    [value, error],
-  );
-
-  const id = useId();
-
-  useEffect(() => {
-    if (!preview) return;
-    return () => URL.revokeObjectURL(preview);
-  }, [preview]);
-
   function commitFile(file: File | null) {
+    if (preview) URL.revokeObjectURL(preview);
+    setPreview(file ? URL.createObjectURL(file) : null);
     onChange(file);
     onBlur();
   }
+
+  const id = useId();
+
+  const showPreview = Boolean(preview && value && !error);
 
   function handleInputChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] ?? null;
@@ -81,16 +74,16 @@ export const Upload = ({ value, onChange, onBlur, error }: Props) => {
         Upload Avatar
       </label>
       <div
-        onClick={!preview ? () => inputRef.current?.click() : undefined}
+        onClick={!showPreview ? () => inputRef.current?.click() : undefined}
         onDragOver={handleDragOver}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`px-2 py-1.5 rounded-xl backdrop-blur-[0.3125rem] border border-dashed border-neutral-500 preset-6 text-neutral-300 min-h-15.75 flex flex-col gap-2 items-center justify-center transition-colors group ${dragging ? "bg-white/20" : preview ? "bg-white/8" : "cursor-pointer bg-white/8 hover:bg-white/20 focus-within:shadow-[0_0_0_3px_#000000,0_0_0_5px_var(--color-neutral-500)]"}`}
+        className={`px-2 py-1.5 rounded-xl backdrop-blur-[0.3125rem] border border-dashed border-neutral-500 preset-6 text-neutral-300 min-h-15.75 flex flex-col gap-2 items-center justify-center transition-colors group ${dragging ? "bg-white/20" : showPreview ? "bg-white/8" : "cursor-pointer bg-white/8 hover:bg-white/20 focus-within:shadow-[0_0_0_3px_#000000,0_0_0_5px_var(--color-neutral-500)]"}`}
       >
-        {preview ? (
+        {showPreview ? (
           <img
-            src={preview}
+            src={preview ?? undefined}
             alt="Your avatar preview"
             className="size-6.25 aspect-square object-cover rounded-xl outline-1 -outline-offset-1 outline-neutral-500 shadow-[0_2px_4px_-2px_#040128]"
           />
@@ -101,7 +94,7 @@ export const Upload = ({ value, onChange, onBlur, error }: Props) => {
             <UploadIcon aria-hidden="true" />
           </div>
         )}
-        {preview ? (
+        {showPreview ? (
           <div className="flex gap-1">
             <button
               type="button"
@@ -123,6 +116,7 @@ export const Upload = ({ value, onChange, onBlur, error }: Props) => {
         )}
         <input
           ref={inputRef}
+          tabIndex={preview ? -1 : undefined}
           type="file"
           id={id}
           accept="image/png,image/jpeg"
