@@ -20,6 +20,9 @@
   --background-image-gradient-1: linear-gradient(90deg, #f37362 0%, #fff 100%);
   --font-inconsolata: "Inconsolata", sans-serif;
   --spacing: 0.5rem;
+  --background-image-mobile: url("assets/images/background-mobile.png");
+  --background-image-tablet: url("assets/images/background-tablet.png");
+  --background-image-desktop: url("assets/images/background-desktop.png");
 }
 
 @utility preset-1 {
