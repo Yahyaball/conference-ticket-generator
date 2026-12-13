@@ -81,7 +81,11 @@ const App = () => {
       {submittedData ? (
         <main className="flex flex-col gap-[clamp(4.5rem,4.023rem+2.036vw,5rem)] lg:gap-[6.9375rem] w-full items-center md:-m-px lg:m-[0.5625rem] px-2">
           <div className="flex flex-col text-center gap-[clamp(1.25rem,0.534rem+3.053vw,2rem)] max-w-[clamp(21.438rem,-0.151rem+92.112vw,44.063rem)] items-center">
-            <h1 ref={successHeading} className="preset-1" tabIndex={-1}>
+            <h1
+              ref={successHeading}
+              className="preset-1 outline-0"
+              tabIndex={-1}
+            >
               Congrats,{" "}
               <strong className="font-extrabold bg-gradient-1 bg-clip-text text-transparent">
                 {submittedData.fullName}!
