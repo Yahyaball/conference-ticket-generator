@@ -1,6 +1,8 @@
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import "./App.css";
 import LogoFull from "./assets/images/logo-full.svg?react";
+import SquigglyLineTop from "./assets/images/pattern-squiggly-line-top.svg?react";
+import SquigglyLineBottomMobile from "./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg?react";
 import { Upload } from "./components/Upload";
 import { formSchema, type FormValues, type FormInput } from "./lib/formSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,7 +36,15 @@ const App = () => {
   }, [avatarUrl]);
 
   return (
-    <div className="flex flex-col items-center py-4 gap-5 px-2">
+    <div className="relative flex flex-col items-center py-4 gap-5 px-2">
+      <SquigglyLineTop
+        aria-hidden="true"
+        className="absolute pointer-events-none -z-50 w-14 h-[52.23px] top-[23.86px] right-0"
+      />
+      <SquigglyLineBottomMobile
+        aria-hidden="true"
+        className="absolute top-0 w-[301px] h[209.91px]"
+      />
       <header>
         <LogoFull className="w-20.75" aria-label="Coding Conf" />
       </header>
