@@ -1,22 +1,36 @@
-# Frontend Mentor - Conference ticket generator
+# Frontend Mentor - Conference ticket generator solution
 
-![Design preview for the Conference ticket generator coding challenge](./preview.jpg)
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/tailwindcss-%2306B6D4.svg?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-%2388CE02.svg?style=for-the-badge&logo=greensock&logoColor=white)
+![React Hook Form](https://img.shields.io/badge/React_Hook_Form-%23EC5990.svg?style=for-the-badge&logo=reacthookform&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-%233068B7.svg?style=for-the-badge&logo=zod&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-%234B3263.svg?style=for-the-badge&logo=eslint&logoColor=white)
+![Frontend Mentor](https://img.shields.io/badge/Frontend_Mentor-%233F54A3.svg?style=for-the-badge&logo=frontendmentor&logoColor=white)
 
-## Welcome! 👋
+This is a solution to the [Conference ticket generator challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/conference-ticket-generator-oq5gFIU12w). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-Thanks for checking out this front-end coding challenge.
+## Table of contents
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshots](#screenshots)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+## Overview
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this conference ticket generator and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to: 
+Users should be able to:
 
 - Complete the form with their details
 - Receive form validation messages if:
@@ -29,87 +43,212 @@ Your users should be able to:
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge? 
+### Screenshots
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+| Device  | Viewport | Screenshot                                       |
+| ------- | -------- | ------------------------------------------------ |
+| Mobile  | 375px    | ![Mobile screenshot](./screenshots/mobile.png)   |
+| Tablet  | 768px    | ![Tablet screenshot](./screenshots/tablet.png)   |
+| Desktop | 1440px   | ![Desktop screenshot](./screenshots/desktop.png) |
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+- Solution URL: [github.com/Yahyaball/conference-ticket-generator](https://github.com/Yahyaball/conference-ticket-generator)
+- Live Site URL: [yahyaball.github.io/conference-ticket-generator](https://yahyaball.github.io/conference-ticket-generator/)
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+## My process
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Built with
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+- Semantic HTML5 markup (`header`, `main`, `section`, `label`, `h1`)
+- CSS custom properties via Tailwind CSS 4 `@theme`
+- Fluid sizing with CSS `clamp()` for type and spacing
+- Flexbox for every layout (single column on mobile, centered compositions on desktop)
+- Mobile-first workflow with `md:` / `lg:` breakpoints
+- [React 19](https://react.dev/) - UI library
+- [TypeScript](https://www.typescriptlang.org/) - Type safety
+- [Vite 8](https://vite.dev/) - Build tool
+- [React Hook Form](https://react-hook-form.com/) - Form state
+- [Zod](https://zod.dev/) + [@hookform/resolvers](https://github.com/react-hook-form/resolvers) - Schema validation
+- [GSAP](https://gsap.com/) + [@gsap/react](https://gsap.com/resources/React/) - Ticket intro animation and 3D hover tilt
+- [vite-plugin-svgr](https://github.com/popeindustries/vite-plugin-svgr) - SVGs as React components
+- [@uidotdev/usehooks](https://usehooks.com/) - `useMediaQuery`
+- [ESLint](https://eslint.org/) - Linting (`react-hooks`, `react-refresh`, `typescript-eslint`)
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### What I learned
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+#### 1. Object URLs are resources, not render values
 
-## Using AI coding assistants
+`URL.createObjectURL(file)` allocates a blob URL that has to be revoked. I first treated it like a derived value and wrapped it in `useMemo`:
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+```tsx
+const preview = useMemo(
+  () => (value && !error ? URL.createObjectURL(value) : null),
+  [value, error],
+);
+```
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+It reads like a pure calculation, but rendering can run more than once (React StrictMode double-renders in development, and concurrent renders can be discarded). Every extra run allocated another URL while the revoke effect only cleaned up the committed one. The fix is to create and revoke in the same place — the event handler that accepts the file:
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```tsx
+function commitFile(file: File | null) {
+  if (preview) URL.revokeObjectURL(preview);
+  setPreview(file ? URL.createObjectURL(file) : null);
+  onChange(file);
+  onBlur();
+}
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+The generated ticket follows the same rule: its URL is created once in `onSubmit`, and a small `useEffect` cleanup revokes it.
 
-## Building your project
+#### 2. Animating a 3D card: `fromTo`, `clearProps`, and `quickTo`
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+The intro animation left the ticket invisible. The `fromTo` start values were fine, but the `quickTo` hover tweens were created before the intro finished, and a leftover inline transform fought the hover handler. Writing the end state explicitly, clearing the inline transform, and creating the `quickTo` helpers in `onComplete` fixed it:
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+```tsx
+gsap.fromTo(
+  el,
+  { rotationY: 85, rotationX: 30, scale: 0 },
+  {
+    rotationX: 0,
+    rotationY: 0,
+    scale: 1,
+    duration: 1.6,
+    ease: "power2.out",
+    clearProps: "transform",
+    onComplete: () => {
+      rotateXTo.current = gsap.quickTo(el, "rotationX", {
+        duration: 0.35,
+        ease: "power3.out",
+      });
+      rotateYTo.current = gsap.quickTo(el, "rotationY", {
+        duration: 0.35,
+        ease: "power3.out",
+      });
+    },
+  },
+);
+```
 
-## Deploying your project
+`perspective` lives on the parent `<section>`, not on the element being rotated — without it, `rotateX` / `rotateY` look flat.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+#### 3. Don't measure the element you're rotating
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+The hover tilt initially jittered. The handler read `ticketRef.current.getBoundingClientRect()`, but that rect moves as the card rotates, so the normalized position fed back into the next frame. Measuring the unrotated wrapper broke the loop:
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+```tsx
+const rect = wrapperRef.current?.getBoundingClientRect();
+if (!rect) return;
+const normX = (e.clientX - rect.left) / rect.width - 0.5;
+const normY = (e.clientY - rect.top) / rect.height - 0.5;
+rotateYTo.current?.(normX * 15);
+rotateXTo.current?.(-normY * 15);
+```
 
-## Create a custom `README.md`
+#### 4. Respect `prefers-reduced-motion` with GSAP `matchMedia`
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+The intro only runs when the user hasn't asked for reduced motion, and the media query is reverted on cleanup:
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+```tsx
+const mm = gsap.matchMedia();
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  /* the intro tween */
+});
+return () => mm.revert();
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+`useGSAP` scopes the selectors; an early `if (!el) return` before creating `matchMedia` keeps the cleanup safe on the first render.
 
-## Submitting your solution
+#### 5. `clamp()` has a hard floor
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+`clamp(21.438rem, …, 37.5rem)` never goes below ~343px. On a 320px phone that overflows and the whole page scrolls sideways. `overflow-x-hidden` hides the symptom but leaves content clipped; the real fix is to cap the width:
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+```html
+class="w-[clamp(21.438rem,6.111rem+65.394vw,37.5rem)] max-w-[calc(100vw-2rem)]"
+```
 
-## Sharing your solution
+The same cap applies to the text containers, with `max-w-full` on the ticket wrapper. (This project also sets `--spacing: 0.5rem`, so Tailwind's numeric utilities are 8px-based — the same multiplier lesson as my tip calculator.)
 
-There are multiple places you can share your solution:
+#### 6. React Hook Form needs the input type, Zod needs the output type
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+The form state is `z.input<typeof formSchema>` (the avatar can be `null`), but the validated values are `z.infer<typeof formSchema>` (the avatar is a `File`). `useForm` takes both:
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+```tsx
+const { control, handleSubmit } = useForm<FormInput, unknown, FormValues>({
+  resolver: zodResolver(formSchema),
+  defaultValues: { avatar: null, fullName: "", email: "", username: "" },
+  mode: "onTouched",
+});
+```
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+The avatar uses `Controller` because it's a file input that also handles drag-and-drop, so it can't be a plain registered input.
 
-## Got feedback for us?
+#### 7. Refs belong to handlers and effects, not render
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+The React Compiler lint (`react-hooks/refs`) caught my first submit handler:
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+```tsx
+// ❌ onSubmit closes over avatarUrlRef, and handleSubmit(onSubmit) runs during render
+onSubmit={handleSubmit(onSubmit)}
+```
 
-**Have fun building!** 🚀
+The ref was only there to revoke the previous URL, which never happens because the form is replaced by the ticket after one submit. Removing the ref and letting the URL's effect own cleanup fixed the warning. The companion rule, `react-hooks/set-state-in-effect`, is also a good nudge: if a value can be computed from state, compute it during render instead of syncing it in an effect.
+
+#### 8. Accessibility audit highlights
+
+- **Errors are announced** — `role="alert"` on the error text, `aria-invalid` on the field, and `aria-describedby` pointing at both the hint and the error id.
+- **Focus moves to the result** — after submit, the success `<h1>` has `tabIndex={-1}` and is focused, so a screen-reader user lands on "Your ticket is ready".
+- **Drag-and-drop has a keyboard path** — the `<label htmlFor>` targets the hidden file input; once a preview exists, the replace/remove buttons are the focus targets and the input leaves the tab order.
+- **Decorative vs. meaningful SVGs** — the logo is `role="img"` with a label; the GitHub icon is `aria-hidden` with an `sr-only` "GitHub"; the avatar preview is decorative (`alt=""`).
+- **The ticket number is text** — the visually rotated `#12345` is `aria-hidden`; the same value is available to assistive tech as `sr-only` text.
+
+### Continued development
+
+- **Automated tests** — `vitest` + React Testing Library for validation and ticket generation, and `vitest-axe` for the accessibility fixes.
+- **Screenshots** — capture the form and ticket at 375px, 768px, and 1440px after deploy.
+- **Generate another ticket** — there's no re-submit path yet; when I add one, revoke the previous avatar URL in the handler/effect.
+- **Persist the ticket** across reloads (`localStorage`) if the page should survive a refresh.
+- **Manual accessibility pass** — run VoiceOver or NVDA and keyboard-only navigation before sharing the solution.
+
+### Useful resources
+
+- [MDN: `URL.createObjectURL()`](https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static) - What allocates a blob URL and when to revoke it.
+- [MDN: `URL.revokeObjectURL()`](https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static) - The matching cleanup call.
+- [GSAP + React](https://gsap.com/resources/React/) - `useGSAP`, scoping, and cleanup.
+- [GSAP docs](https://gsap.com/docs/v3/) - `fromTo`, `quickTo`, and `matchMedia`.
+- [Tailwind CSS 4: Theme variables](https://tailwindcss.com/docs/theme) - Why `--spacing` changes every numeric utility at once.
+- [React Hook Form: `useForm`](https://react-hook-form.com/docs/useform) - Generic parameters, `mode`, and resolver typing.
+- [React Hook Form: `Controller`](https://react-hook-form.com/docs/usecontroller/controller) - Controlled fields such as file inputs.
+- [Zod](https://zod.dev/) - Schema validation and `z.input` vs `z.infer`.
+- [React: `useRef`](https://react.dev/reference/react/useRef) - When refs should (and shouldn't) be read.
+- [React: You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect) - Deriving state during render.
+- [WAI-ARIA APG: Alert pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) - When `role="alert"` is appropriate.
+- [WCAG 2.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html) - Why every control needs a real label.
+
+### AI Collaboration
+
+**Tool:** [opencode](https://opencode.ai) (DeepSeek V4.1 Flash Free) as a paired mentor.
+
+**How I used it:**
+
+- **Concept explanations** — asking _why_ rather than _how_: why the ticket disappeared after the intro, why `clamp()` overflowed at 320px, why an object URL in `useMemo` leaked.
+- **Bug and accessibility audit** before deploy — caught the render-time object URLs, the 3D hover feedback loop, the missing focus move to the success heading, and the drag-and-drop keyboard path.
+- **Verification** — every claim checked against `bun run lint`, `bun run build`, and the browser's accessibility pane rather than taken on assertion.
+
+**What worked:**
+
+- **One issue at a time.** Diagnose → fix → lint/build → next. The checkpoint after each change made the next instruction specific to _my_ code.
+- **Being stopped from copy-pasting.** Writing each fix myself is why I can explain them now.
+- **Treating lint errors as design feedback.** `react-hooks/refs` and `react-hooks/set-state-in-effect` pointed at real architectural problems, not just style.
+
+**What didn't:**
+
+- Asking for full solutions early. The versions where I got a hint and wrote the code are the ones I still understand.
+- Skipping the audit "just this once" — the object-URL and focus issues were invisible until someone listed them systematically.
+
+**Rule of thumb I'd keep:** treat AI output as a _hypothesis_. `tsc`, `eslint`, a production build, and the browser's accessibility pane are the judges.
+
+## Author
+
+- Frontend Mentor - [@Yahyaball](https://www.frontendmentor.io/profile/Yahyaball)
+- GitHub - [@Yahyaball](https://github.com/Yahyaball)
