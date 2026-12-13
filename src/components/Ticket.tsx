@@ -12,7 +12,7 @@ const fiveDigits = String(randomNum).padStart(5, "0");
 
 export const Ticket = ({ avatar, fullName, username }: Props) => {
   return (
-    <div className="bg-ticket w-[clamp(21.438rem,6.111rem+65.394vw,37.5rem)] h-[clamp(10rem,2.82rem+30.636vw,17.5rem)] bg-cover bg-no-repeat py-[clamp(1rem,0.523rem+2.036vw,1.5rem)] pl-[clamp(1rem,0.523rem+2.036vw,1.5rem)] pr-[clamp(1rem,-0.193rem+5.089vw,2.25rem)] flex items-center">
+    <div className="bg-ticket w-[clamp(21.438rem,6.111rem+65.394vw,37.5rem)] h-[clamp(10rem,2.82rem+30.636vw,17.5rem)] bg-cover bg-no-repeat py-[clamp(1rem,0.523rem+2.036vw,1.5rem)] pl-[clamp(1rem,0.523rem+2.036vw,1.5rem)] pr-[clamp(1rem,-0.193rem+5.089vw,2.25rem)] flex items-center backdrop-blur-2xl">
       <div className="min-w-0 flex flex-1 flex-col justify-between h-full">
         <div className="flex gap-[clamp(0.75rem,0.273rem+2.036vw,1.25rem)]">
           <LogoMark
