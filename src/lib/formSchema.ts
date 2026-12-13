@@ -20,7 +20,11 @@ export const formSchema = z.object({
   username: z
     .string()
     .trim()
-    .min(1, { message: "Please enter your GitHub username." }),
+    .startsWith("@", "Must start with @.")
+    .regex(
+      /^@[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i,
+      "Invalid GitHub username format.",
+    ),
 });
 
 export type FormValues = z.infer<typeof formSchema>;

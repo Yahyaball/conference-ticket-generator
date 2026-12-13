@@ -31,7 +31,11 @@ const App = () => {
             Secure your spot at next year&rsquo;s biggest coding conference.
           </p>
         </div>
-        <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          className="flex flex-col gap-3"
+        >
           <Controller
             name="avatar"
             control={control}
@@ -44,12 +48,49 @@ const App = () => {
               />
             )}
           />
-          <Input
-            label="Your email"
-            placeholder="example@mail.com"
-            hint="This is a hint text to help user."
-            type="email"
-            // error="This is a hint text to help user!"
+          <Controller
+            name="fullName"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Input
+                label="Full name"
+                type="text"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                error={fieldState.error?.message}
+              />
+            )}
+          />
+          <Controller
+            name="email"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Input
+                label="Email Address"
+                type="email"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                error={fieldState.error?.message}
+                placeholder="example@email.com"
+              />
+            )}
+          />
+          <Controller
+            name="username"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Input
+                label="GitHub Username"
+                type="text"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                error={fieldState.error?.message}
+                placeholder="@yourusername"
+              />
+            )}
           />
         </form>
       </main>
