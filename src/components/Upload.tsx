@@ -66,6 +66,7 @@ export const Upload = ({ value, onChange, onBlur, error }: Props) => {
   function handleRemove() {
     if (inputRef.current) inputRef.current.value = "";
     commitFile(null);
+    inputRef.current?.focus();
   }
 
   return (
